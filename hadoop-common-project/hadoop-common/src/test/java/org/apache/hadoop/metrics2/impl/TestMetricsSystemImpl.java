@@ -250,7 +250,7 @@ public class TestMetricsSystemImpl {
       Iterables.all(Arrays.asList(results), new Predicate<String>() {
         @Override
         public boolean apply(@Nullable String input) {
-          return input.equalsIgnoreCase("Passed");
+          return org.apache.commons.lang3.Strings.CaseInsensitive.equals(input, "Passed");
         }
       }));
     ms.stop();
@@ -279,7 +279,7 @@ public class TestMetricsSystemImpl {
             record.name().substring(prefix.length()));
         ArrayList<String> names = new ArrayList<String>();
         for (AbstractMetric m : record.metrics()) {
-          if (m.name().equalsIgnoreCase("g1")) {
+          if (org.apache.commons.lang3.Strings.CaseInsensitive.equals(m.name(), "g1")) {
             collected[recordNumber].set(m.value().longValue());
             return;
           }

@@ -20,7 +20,7 @@ package org.apache.hadoop.conf;
 
 import java.util.Locale;
 
-import static org.apache.commons.lang3.StringUtils.isNotBlank;
+import static org.apache.commons.lang3.Strings.CI.isNotBlank;
 
 /**
  * A class that contains the numeric value and the unit of measure.

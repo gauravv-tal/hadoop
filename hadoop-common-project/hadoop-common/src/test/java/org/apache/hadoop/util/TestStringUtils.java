@@ -438,7 +438,7 @@ public class TestStringUtils extends UnitTestcaseTimeLimit {
       // This should be true regardless of locale.
       assertEquals(lowerStr, StringUtils.toLowerCase(upperStr));
       assertEquals(upperStr, StringUtils.toUpperCase(lowerStr));
-      assertTrue(StringUtils.equalsIgnoreCase(upperStr, lowerStr));
+      assertTrue(Strings.CI.equals(upperStr, lowerStr));
     } finally {
       Locale.setDefault(defaultLocale);
     }
