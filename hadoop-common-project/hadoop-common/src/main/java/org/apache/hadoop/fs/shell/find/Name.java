@@ -74,7 +74,7 @@ final class Name extends BaseExpression {
   public void prepare() throws IOException {
     String argPattern = getArgument(1);
     if (!caseSensitive) {
-      argPattern = StringUtils.toLowerCase(argPattern);
+      argPattern = org.apache.commons.lang3.Strings.CS.toLowerCase(argPattern);
     }
     globPattern = new GlobPattern(argPattern);
   }
@@ -83,7 +83,7 @@ final class Name extends BaseExpression {
   public Result apply(PathData item, int depth) throws IOException {
     String name = getPath(item).getName();
     if (!caseSensitive) {
-      name = StringUtils.toLowerCase(name);
+      name = org.apache.commons.lang3.Strings.CS.toLowerCase(name);
     }
     if (globPattern.matches(name)) {
       return Result.PASS;

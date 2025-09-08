@@ -107,9 +107,9 @@ public class TableListing {
       }
       for (int i=0; i<lines.length; i++) {
         if (justification == Justification.LEFT) {
-          lines[i] = StringUtils.rightPad(lines[i], maxWidth);
+          lines[i] = org.apache.commons.lang3.Strings.CI.rightPad(lines[i], maxWidth);
         } else if (justification == Justification.RIGHT) {
-          lines[i] = StringUtils.leftPad(lines[i], maxWidth);
+          lines[i] = org.apache.commons.lang3.Strings.CI.leftPad(lines[i], maxWidth);
         }
       }
       return lines;
@@ -273,7 +273,7 @@ public class TableListing {
           if (columnLines[j].length > c) {
             builder.append(columnLines[j][c]);
           } else {
-            builder.append(StringUtils.repeat(" ", columns[j].maxWidth));
+            builder.append(org.apache.commons.lang3.Strings.CI.repeat(" ", columns[j].maxWidth));
           }
         }
         builder.append("\n");

@@ -74,7 +74,7 @@ class XAttrCommands extends FsCommand {
       String en = StringUtils.popOptionWithArgument("-e", args);
       if (en != null) {
         try {
-          encoding = XAttrCodec.valueOf(StringUtils.toUpperCase(en));
+          encoding = XAttrCodec.valueOf(Strings.CI.toUpperCase(en));
         } catch (IllegalArgumentException e) {
           throw new IllegalArgumentException(
               "Invalid/unsupported encoding option specified: " + en);

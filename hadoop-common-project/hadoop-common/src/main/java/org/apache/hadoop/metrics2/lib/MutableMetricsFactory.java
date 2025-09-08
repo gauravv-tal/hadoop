@@ -127,7 +127,7 @@ public class MutableMetricsFactory {
   }
 
   protected String getName(Field field) {
-    return StringUtils.capitalize(field.getName());
+    return Strings.CI.capitalize(field.getName());
   }
 
   protected MetricsInfo getInfo(Metric annotation, Method method) {
@@ -148,9 +148,9 @@ public class MutableMetricsFactory {
   protected String getName(Method method) {
     String methodName = method.getName();
     if (methodName.startsWith("get")) {
-      return StringUtils.capitalize(methodName.substring(3));
+      return Strings.CI.capitalize(methodName.substring(3));
     }
-    return StringUtils.capitalize(methodName);
+    return Strings.CI.capitalize(methodName);
   }
 
   protected MetricsInfo getInfo(Metric annotation, String defaultName) {

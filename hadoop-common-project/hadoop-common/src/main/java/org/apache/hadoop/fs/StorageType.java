@@ -81,7 +81,7 @@ public enum StorageType {
   }
 
   public static StorageType parseStorageType(String s) {
-    return StorageType.valueOf(StringUtils.toUpperCase(s));
+    return StorageType.valueOf(Strings.CI.toUpperCase(s));
   }
 
   private static List<StorageType> getNonTransientTypes() {

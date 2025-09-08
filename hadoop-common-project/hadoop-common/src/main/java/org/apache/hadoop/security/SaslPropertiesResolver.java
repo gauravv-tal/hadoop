@@ -66,9 +66,9 @@ public class SaslPropertiesResolver implements Configurable{
         QualityOfProtection.AUTHENTICATION.toString());
     for (int i=0; i < qop.length; i++) {
       qop[i] = QualityOfProtection.valueOf(
-          StringUtils.toUpperCase(qop[i])).getSaslQop();
+          org.apache.commons.lang3.Strings.CI.toUpperCase(qop[i])).getSaslQop();
     }
-    properties.put(Sasl.QOP, StringUtils.join(",", qop));
+    properties.put(Sasl.QOP, org.apache.commons.lang3.Strings.join(qop, ","));
     properties.put(Sasl.SERVER_AUTH, "true");
   }
 
@@ -140,10 +140,10 @@ public class SaslPropertiesResolver implements Configurable{
 
     for (int i=0; i < qop.length; i++) {
       qop[i] = QualityOfProtection.valueOf(
-          StringUtils.toUpperCase(qop[i])).getSaslQop();
+          org.apache.commons.lang3.Strings.CI.toUpperCase(qop[i])).getSaslQop();
     }
 
-    saslProps.put(Sasl.QOP, StringUtils.join(",", qop));
+    saslProps.put(Sasl.QOP, org.apache.commons.lang3.Strings.join(qop, ","));
     saslProps.put(Sasl.SERVER_AUTH, "true");
 
     return saslProps;

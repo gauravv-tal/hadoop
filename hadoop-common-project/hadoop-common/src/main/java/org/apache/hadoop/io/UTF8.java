@@ -269,7 +269,7 @@ public class UTF8 implements WritableComparable<UTF8> {
       } else if ((b & 0xE0) == 0xC0) {
         if (i >= nBytes) {
           throw new UTFDataFormatException("Truncated UTF8 at " +
-              StringUtils.byteToHexString(bytes, i - 1, 1));
+              org.apache.commons.lang3.Strings.CS.byteToHexString(bytes, i - 1, 1));
         }
         // 0b110xxxxx: 2-byte sequence
         buffer.append((char)(((b & 0x1F) << 6)
@@ -278,7 +278,7 @@ public class UTF8 implements WritableComparable<UTF8> {
         // 0b1110xxxx: 3-byte sequence
         if (i + 1 >= nBytes) {
           throw new UTFDataFormatException("Truncated UTF8 at " +
-              StringUtils.byteToHexString(bytes, i - 1, 2));
+              org.apache.commons.lang3.Strings.CS.byteToHexString(bytes, i - 1, 2));
         }
         buffer.append((char)(((b & 0x0F) << 12)
             | ((bytes[i++] & 0x3F) << 6)
@@ -286,7 +286,7 @@ public class UTF8 implements WritableComparable<UTF8> {
       } else if ((b & 0xF8) == 0xF0) {
         if (i + 2 >= nBytes) {
           throw new UTFDataFormatException("Truncated UTF8 at " +
-              StringUtils.byteToHexString(bytes, i - 1, 3));
+              org.apache.commons.lang3.Strings.CS.byteToHexString(bytes, i - 1, 3));
         }
         // 0b11110xxx: 4-byte sequence
         int codepoint =
@@ -304,7 +304,7 @@ public class UTF8 implements WritableComparable<UTF8> {
         // buffer is large, this will prevent an exceedingly large message.
         int endForError = Math.min(i + 5, nBytes);
         throw new UTFDataFormatException("Invalid UTF8 at " +
-            StringUtils.byteToHexString(bytes, i - 1, endForError));
+            org.apache.commons.lang3.Strings.CS.byteToHexString(bytes, i - 1, endForError));
       }
     }
   }
@@ -373,5 +373,4 @@ public class UTF8 implements WritableComparable<UTF8> {
       }
     }
   }
-
 }
